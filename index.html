@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Kewei Ren is a second-year PhD student (D2) in civil engineering at the University of Tokyo, supervised by Professor Pang-jo Chun. Research on robotic inspection, bridge response prediction and pavement sensing.">
+<meta name="theme-color" content="#ffffff">
+<title>Kewei Ren | Robotics and Civil Engineering</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
+</head>
+<body id="top">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M2 4q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2ZM12 6v15"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M8 12h8m-8 4h6"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar shell">
+  <a class="id" href="#top" aria-label="Kewei Ren home"><img src="assets/mark.svg" width="42" height="37" alt=""><span>Kewei Ren</span></a>
+  <nav aria-label="Main">
+    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#software">Code</a>
+    <a href="cv.pdf" class="cv" target="_blank" rel="noopener" aria-label="Open CV as a PDF in a new tab"><svg class="ico" aria-hidden="true"><use href="#file"/></svg> CV <svg class="ico sm" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </nav>
+</header>
+<main id="main" class="shell">
+  <section class="hero" aria-labelledby="name">
+    <div class="bio">
+      <h1 id="name">Kewei Ren</h1>
+      <div class="position">
+        <p class="year">Second-year PhD student (D2)</p>
+        <p>Civil Engineering, The University of Tokyo</p>
+        <p>Supervised by <a href="https://ken-mgt.t.u-tokyo.ac.jp/archives/1198/" title="Project Professor, The University of Tokyo">Professor Pang-jo Chun</a></p>
+      </div>
+      <p class="lede">I study how robots choose where to look next during a bridge inspection. My other research explores how bridges respond to loads and how bicycle vibrations can help prioritize pavement inspections.</p>
+      <div class="links">
+        <a href="mailto:renkw@g.ecc.u-tokyo.ac.jp" title="renkw@g.ecc.u-tokyo.ac.jp"><svg class="ico" aria-hidden="true"><use href="#mail"/></svg>Email</a>
+        <a href="https://github.com/kewe1R3N"><svg class="ico" aria-hidden="true"><use href="#code"/></svg>GitHub</a>
+        <a href="https://www.semanticscholar.org/author/Ke-Wei-Ren/2296884219"><svg class="ico" aria-hidden="true"><use href="#book"/></svg>Semantic Scholar</a>
+      </div>
+    </div>
+    <img class="bridge" width="700" height="420" src="assets/bridge.svg" alt="Illustration of a cable-stayed bridge over water, with a city skyline in the distance.">
+  </section>
+  <section id="research" class="section" aria-labelledby="work">
+    <h2 id="work">Selected research</h2>
+    <article class="lead-study">
+      <figure aria-label="Interactive MuJoCo simulation views">
+        <div class="screen">
+          <a id="view-link" href="assets/mujoco-arm.png" aria-label="Enlarge the current simulation view">
+            <img id="shot" width="1600" height="900" alt="MuJoCo simulation of a camera arm reaching toward the underside of a bridge deck." src="assets/mujoco-arm.png">
+            <span class="enlarge"><svg class="ico" aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+          <span class="sim">MuJoCo simulation</span>
+          <div class="overlay" hidden><span>Wrist camera</span><span>Predicted mask</span></div>
+        </div>
+        <div class="switches" role="group" aria-label="Choose a simulation view" hidden>
+          <button aria-pressed="true" data-view="arm">Robot view</button>
+          <button aria-pressed="false" data-view="20">20 cm</button>
+          <button aria-pressed="false" data-view="10">10 cm</button>
+        </div>
+        <figcaption id="caption" aria-live="polite">The camera targets a known simulated crack beneath the deck. Compare the two viewing distances.</figcaption>
+        <noscript><a href="assets/mujoco-20.png">View at 20 cm</a> · <a href="assets/mujoco-10.png">View at 10 cm</a></noscript>
+      </figure>
+      <div class="study-text">
+        <p class="kicker">Doctoral research</p>
+        <h3>Vision-guided bridge inspection</h3>
+        <p>A distant image can reveal a possible crack without showing enough detail to confirm it. I use its position and direction to plan a closer view that the robot can reach.</p>
+        <p>In MuJoCo, I model the bridge, the camera and the arm. In separate lab tests, I use a PiPER arm and two cameras to study how viewing angle affects focus on printed crack images.</p>
+        <details><summary>How I choose the next view</summary>
+          <p>I project a candidate crack back onto the bridge surface and generate camera poses around it. I check visibility, expected detectability and arm reach before choosing where to move. A new observation can confirm the candidate or prompt a view from another angle.</p>
+          <p>For the comparison shown here, I aimed at a known crack in the simulation to isolate the effect of camera distance. The white lines are the detector’s predictions. Mask size alone cannot establish measurement accuracy.</p>
+        </details>
+      </div>
+    </article>
+    <div class="other-studies">
+      <article>
+        <p class="kicker">Structural modeling</p>
+        <h3>Describing bridge loads in words</h3>
+        <p>Can engineers describe a load case in plain language? I compared text with structured inputs using 62,118 simulated cases. Structured inputs yielded lower displacement error, while text offered another way to specify loads.</p>
+        <a class="action" href="#bridge-paper">Read the study <span aria-hidden="true">↓</span></a>
+      </article>
+      <article>
+        <p class="kicker">Mobile sensing</p>
+        <h3>Mapping pavement from a bicycle</h3>
+        <p>A long, rough stretch and a single sharp bump can both make a ride uncomfortable. I used bicycle-mounted smartphone data to rank sustained vibration and sudden impacts separately for inspection.</p>
+        <a class="action" href="#bike-paper">Read the study <span aria-hidden="true">↓</span></a>
+      </article>
+      <article>
+        <p class="kicker">Robotics coursework</p>
+        <h3>Mobile robot obstacle avoidance</h3>
+        <p>For a master's course, I wrote ROS 1 nodes in Python to process LiDAR, color and depth data and control a mobile robot. I used TF and RViz to check the sensor frames, then tested in Gazebo and on a physical robot.</p>
+        <details><summary>What I implemented</summary><p>My nodes subscribed to sensor topics and published commands to move forward, reverse or turn. I repeated the simulated obstacle avoidance tests on the robot.</p></details>
+      </article>
+    </div>
+  </section>
+  <section id="publications" class="section" aria-labelledby="pubs">
+    <div class="section-head"><h2 id="pubs">Selected publications</h2>
+      <a class="action" href="https://www.semanticscholar.org/author/Ke-Wei-Ren/2296884219">Semantic Scholar <svg class="ico sm" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <article class="paper" id="bridge-paper">
+      <time datetime="2026">2026</time>
+      <div><h3><a href="https://doi.org/10.1016/j.cacaie.2026.100162">Pretrained geometry-physics-language surrogate for text-conditioned bridge response screening</a></h3>
+      <p><strong>Kewei Ren</strong> and Pang-jo Chun</p>
+      <cite>Computer-Aided Civil and Infrastructure Engineering</cite>
+      <p class="result">On held-out cases, displacement nRMSE was 7.73% with text and 6.55% with matched structured inputs.</p></div>
+      <a class="action" aria-label="Open bridge response paper by DOI" href="https://doi.org/10.1016/j.cacaie.2026.100162">DOI <svg class="ico sm" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </article>
+    <article class="paper" id="bike-paper">
+      <time datetime="2026">2026</time>
+      <div><h3><a href="https://doi.org/10.1016/j.cacaie.2026.100160">A smartphone-based bicycle pavement health monitoring framework with dual-purpose indicators for inspection prioritization</a></h3>
+      <p><strong>Kewei Ren</strong> and Chun-Hsing Ho</p>
+      <cite>Computer-Aided Civil and Infrastructure Engineering</cite>
+      <p class="result">In the four-route study, the top 100 segments for sustained roughness and the top 100 for sharp impacts had no segments in common.</p></div>
+      <a class="action" aria-label="Open bicycle monitoring paper by DOI" href="https://doi.org/10.1016/j.cacaie.2026.100160">DOI <svg class="ico sm" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </article>
+  </section>
+  <section id="software" class="section" aria-labelledby="repos">
+    <div class="section-head"><h2 id="repos">Research code</h2>
+      <a class="action" href="https://github.com/kewe1R3N">GitHub <svg class="ico sm" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="repo-grid">
+      <a class="repo" href="https://github.com/kewe1R3N/load-linear-bridge-gnn">
+        <h3>load-linear-bridge-gnn <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></h3>
+        <p>Graph neural networks for bridge analysis. The model learns how geometry affects member forces while preserving linear superposition of loads.</p>
+        <small>Python · Evaluation protocol and results</small>
+      </a>
+      <a class="repo" href="https://github.com/kewe1R3N/when-not-to-recalibrate">
+        <h3>when-not-to-recalibrate <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></h3>
+        <p>Code and de-identified ride data for testing whether a pavement monitor needs recalibration across seasons, phones and cities.</p>
+        <small>Python · Analysis and data</small>
+      </a>
+    </div>
+  </section>
+  <section class="section education" aria-labelledby="education">
+    <h2 id="education">Education</h2>
+    <dl>
+      <div><dt>The University of Tokyo</dt><dd>PhD in Civil Engineering (D2)</dd><dd>2025–present</dd></div>
+      <div><dt>University of Nebraska–Lincoln</dt><dd>MS in Construction Management &amp; Engineering</dd><dd>2025</dd></div>
+      <div><dt>Northern Arizona University</dt><dd>BS in Civil Engineering</dd><dd>2023</dd></div>
+      <div><dt>Nanjing Tech University</dt><dd>BS in Science and Engineering of Water &amp; Wastewater</dd><dd>2023</dd></div>
+    </dl>
+  </section>
+  <footer><span>Kewei Ren</span><a href="mailto:renkw@g.ecc.u-tokyo.ac.jp">renkw@g.ecc.u-tokyo.ac.jp</a><a href="#top">Back to top ↑</a></footer>
+</main>
+<dialog id="lightbox" aria-label="MuJoCo simulation image">
+  <div class="dialog-head"><strong>MuJoCo simulation</strong><button id="close" aria-label="Close image">Close &nbsp; ×</button></div>
+  <img id="large" alt=""><p id="large-caption"></p>
+</dialog>
+</body></html>
